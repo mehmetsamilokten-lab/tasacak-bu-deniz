@@ -77,7 +77,7 @@ form{display:flex;gap:10px;position:relative;text-align:left}
 .yuz{position:relative;border-radius:11px;overflow:hidden;background:var(--derin);color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:1.1}
 .yuz svg{display:block;width:100%;height:92px}
 .yuz span{display:block;padding:5px 4px 7px}
-.yuz em{position:absolute;left:0;top:0;padding:2px 8px;background:var(--yakin);color:#241a00;font-style:normal;font-size:13px;border-radius:0 0 8px 0}
+.yuz em{position:absolute;left:0;top:92px;transform:translateY(-100%);padding:2px 8px;background:var(--yakin);color:#241a00;font-style:normal;font-size:13px;border-radius:0 8px 0 0}
 .tas{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:92px;padding:16px 4px 8px;border-radius:11px;color:#fff;text-align:center;font-weight:700;font-size:17px;line-height:1.12;box-shadow:inset 0 -5px 0 #0000002b;animation:gel .45s both;animation-delay:calc(var(--i)*70ms)}
 .tas small{display:none}
 .tas.d{background:var(--dogru)}.tas.y{background:var(--yakin);color:#241a00}.tas.n{background:var(--yanlis)}
@@ -107,9 +107,40 @@ h2{font-size:clamp(30px,4.4vw,44px)}
 .kart svg{display:block;width:100%;aspect-ratio:100/104}
 .kart span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:5px 6px}
 .kart.denendi svg{opacity:.35}
-.kart.bulundu::after{content:"✓ Bulundu";position:absolute;left:0;top:0;padding:2px 9px;background:var(--dogru);color:#fff;font-size:13px;border-radius:0 0 9px 0}
+.kart.bulundu::after{content:"✓ Bulundu";position:absolute;left:0;bottom:48px;padding:2px 9px;background:var(--dogru);color:#fff;font-size:13px;border-radius:0 9px 0 0}
 footer{background:#e4eee9;padding:0 max(16px,4vw) 40px;font-size:15px}
 footer p{max-width:1240px;margin:0 auto;padding-top:18px;border-top:1px solid #a9beb7;color:#3a5453}
+
+/* yarış tablosu */
+[hidden]{display:none!important}
+nav{align-items:center}
+.adac{min-height:44px;max-width:190px;padding:0 16px;border:2px solid var(--derin);border-radius:10px;background:var(--derin);color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adac:hover{background:var(--deniz)}
+#tablo{background:#e4eee9;color:var(--murekkep)}
+#tablo .ic{max-width:760px}
+#sekmenot{margin:12px 0;min-height:26px}
+.sirakutu{background:var(--kopuk);border-radius:16px;overflow:hidden;box-shadow:0 3px 0 #b5cac3}
+#sira{padding:8px 16px 14px;min-height:120px}
+#sira table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#sira th{padding:10px 8px;text-align:left;font-weight:700;border-bottom:2px solid var(--cizgi)}
+#sira td{padding:11px 8px;border-bottom:1px solid var(--cizgi);font-size:18px;font-weight:600;overflow-wrap:anywhere}
+#sira tr:last-child td{border:0}
+#sira th:first-child,#sira td:first-child{width:58px}
+#sira th:nth-child(n+3),#sira td:nth-child(n+3){text-align:right;width:84px;white-space:nowrap}
+#sira td:nth-child(3){font-weight:700}
+#sira .ben td{background:#d5e8df}
+#sira small{padding:1px 7px;border-radius:6px;background:var(--dogru);color:#fff;font-size:13px}
+#sira .bos{margin:0;padding:34px 0;text-align:center;font-weight:600}
+.siraalt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;margin-top:14px}
+.siraalt p{margin:0;font-weight:600}
+.ikinci{color:var(--murekkep)}
+.ikinci:hover,.suz button:hover{background:#ffffff80}.suz button[aria-pressed=true]:hover{background:var(--derin)}
+#takma form{display:block;text-align:left}
+#takma label{display:block;font-weight:700;margin:16px 0 6px}
+#takma input{width:100%;height:56px;padding:0 16px;font-size:20px;font-weight:600;background:#fff;border:2px solid var(--derin);border-radius:12px}
+#takma .not{font-size:15px;color:#3a5453}
+#takmahata{min-height:26px;color:#a01f18;font-weight:700}
+#takma .ikinci{width:100%;margin-top:10px}
 
 /* bitiş */
 dialog{width:min(480px,calc(100vw - 32px));padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--kopuk);color:var(--murekkep);box-shadow:0 30px 70px #04181d99}
@@ -121,6 +152,7 @@ dialog::backdrop{background:#062a3380}
 .sonic p{margin:8px 0}
 .sonic .puan{font-weight:700;font-size:19px}
 .sonic .ana{width:100%;margin-top:12px}
+.sonic .ikinci{width:100%;margin-top:10px}
 
 @media(max-width:900px){
  .basliklar{display:none}
@@ -128,7 +160,7 @@ dialog::backdrop{background:#062a3380}
  .satir:last-child{border:0;padding-bottom:0}
  .yuz{grid-column:1/-1;display:flex;align-items:center;gap:14px;text-align:left;font-size:20px}
  .yuz svg{width:76px;height:76px;flex:none}
- .yuz em{left:auto;right:0;border-radius:0 0 0 8px;font-size:14px}
+ .yuz em{left:auto;right:0;top:0;transform:none;border-radius:0 0 0 8px;font-size:14px}
  .tas{min-height:74px;padding:7px 4px 9px}
  .tas small{display:block;font-size:13px;font-weight:600;opacity:.95}
  .kurallar,.tanim{grid-template-columns:minmax(0,1fr)}
@@ -136,6 +168,9 @@ dialog::backdrop{background:#062a3380}
 @media(max-width:520px){
  .ana{padding:0 16px}
  .ust p{font-size:17px;margin-bottom:14px}
+ nav{gap:4px}nav a{padding:10px 8px;white-space:nowrap}.adac{padding:0 12px;max-width:136px}
+ nav:has(.adac:not([hidden])) a[href="#defter"]{display:none}
+ #sira{padding-inline:8px}#sira th:first-child,#sira td:first-child{width:46px}#sira th:nth-child(n+3),#sira td:nth-child(n+3){width:66px}
  #kartlar{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
  .kart{font-size:14px}
 }
@@ -181,7 +216,7 @@ dialog::backdrop{background:#062a3380}
 <div id="arka" class="sular" aria-hidden="true"></div>
 <div id="on" class="sular" aria-hidden="true"></div>
 
-<header><nav aria-label="Sayfa"><a href="#nasil">Nasıl oynanır</a><a href="#defter">Karakterler</a></nav></header>
+<header><nav aria-label="Sayfa"><a href="#tablo" data-yaris hidden>Sıralama</a><a href="#nasil">Nasıl oynanır</a><a href="#defter">Karakterler</a><button type="button" class="adac" id="adac" data-yaris hidden>Takma ad al</button></nav></header>
 <main>
 <section id="oyun">
  <div class="ust">
@@ -205,6 +240,13 @@ dialog::backdrop{background:#062a3380}
  </div>
 </section>
 
+<section class="bant" id="tablo" data-yaris hidden><div class="ic">
+ <div class="defterust"><h2>Yarış tablosu</h2><div class="suz" id="sekmeler" role="group" aria-label="Tablo seç"></div></div>
+ <p id="sekmenot"></p>
+ <div class="sirakutu"><div class="kesan"></div><div id="sira" aria-live="polite"><p class="bos">Tablo yükleniyor.</p></div></div>
+ <div class="siraalt"><p id="siranot"></p><button type="button" class="ikinci" id="adac2">Takma ad al</button></div>
+</div></section>
+
 <section class="bant" id="nasil"><div class="ic">
  <h2>Nasıl oynanır</h2>
  <ul class="kurallar">
@@ -221,10 +263,24 @@ dialog::backdrop{background:#062a3380}
  <div id="kartlar"></div>
 </div></section>
 </main>
-<footer><p>Hayran yapımı bir oyundur; TRT 1 ve yapımcı OGM Pictures ile bağlantısı yoktur. Portreler çizimdir, dizinin görselleri kullanılmadı. Bilgiler 43. bölüme kadardır ve sürprizbozan içerir. Kuşak bilgisi resmî yaş değildir, dizideki aile sırasına göre verildi. Kaynak: Vikipedi ve dizinin hayran sitesi tasacakbudeniz.com.tr.</p></footer>
+<footer><p>Hayran yapımı bir oyundur; TRT 1 ve yapımcı OGM Pictures ile bağlantısı yoktur. Portreler çizimdir, dizinin görselleri kullanılmadı. Bilgiler 43. bölüme kadardır ve sürprizbozan içerir. Kuşak bilgisi resmî yaş değildir, dizideki aile sırasına göre verildi. Kaynak: Vikipedi ve dizinin hayran sitesi tasacakbudeniz.com.tr. <span data-yaris hidden>Site ziyaret sayısını ve yarışa katılanların takma adıyla puanlarını tutar, başka bilgi istemez.</span></p></footer>
 
 <dialog id="son" aria-labelledby="sonbaslik"><div class="kesan"></div><div class="sonic" id="sonic"></div></dialog>
+<dialog id="takma" aria-labelledby="takmabas"><div class="kesan"></div><div class="sonic">
+ <h2 id="takmabas">Yarışa katıl</h2>
+ <form id="takmaform" autocomplete="off">
+  <label for="takmaad">Takma adın</label>
+  <input id="takmaad" type="text" maxlength="16" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="takmanot takmahata">
+  <p class="not" id="takmanot">Takma adın ve puanların tabloda herkese görünür, bu yüzden gerçek adını soyadını yazma. Şifre yoktur; takma ad bu cihazdaki tarayıcıya bağlı kalır.</p>
+  <p id="takmahata" role="alert"></p>
+  <button class="ana" id="takmagir">Yarışa katıl</button>
+ </form>
+ <button type="button" class="ikinci" id="takmakapat">Vazgeç</button>
+ <button type="button" class="ikinci" id="takmasil" hidden>Takma adımı ve puanlarımı sil</button>
+</div></dialog>
 
+<script src="ayar.js"></script>
+<script src="yarisma.js"></script>
 <script>
 {
 /* ---------- KARAKTERLER ----------
@@ -234,43 +290,43 @@ const F='Furtuna',K='Koçari',V='Varoğlu',M='Miryano',W='Volkov',H='Kanun',T='T
 const E='Erkek',D='Kadın',B='Bilinmiyor';
 const k=(id,ad,cins,taraf,kusak,yer,gorev,es,cocuk,durum,bolum,ara,ipucu,not,p)=>({id,ad,cins,taraf,kusak,yer,gorev,es,cocuk,durum,bolum,ara,ipucu,not,p});
 const LISTE=[
-k('adil','Adil Koçari',E,[K],2,[T],'Lider','Var','Var','Dizide',1,'','İçinde hâlâ 17 yaşındaki âşık delikanlı saklı.','Koçarilerin asi lideri. Eleni’nin öz babası, Esme’nin eşi.',{ten:1,sac:'#2a1d17',tip:'dalga',sakal:'kirli',giysi:'#23343a',kes:'mont'}),
-k('esme','Esme Furtuna',D,[F,K],2,[T],'Muhtar','Var','Var','Dizide',1,'esme çavuş koçari','Lakabı Çavuş; ilk bölümde tetiği çeken oydu.','Furtuna köyünün muhtarı. Eleni’nin öz annesi, Adil’in eşi.',{ten:0,sac:'#5a3320',tip:'ayrik',uzun:1,giysi:'#7c2230',kes:'yelek'}),
-k('oruc','Oruç Furtuna',E,[F],1,[T],'Doktor','Yok','Yok','Dizide',1,'','Hem savaşçı hem şifacı.','Zarife’nin oğlu, İso’nun kardeşi, köyün doktoru.',{ten:1,sac:'#3a2619',tip:'kisa',sakal:'kirli',giysi:'#2f6f86',kes:'doktor'}),
-k('eleni','Eleni Miryano',D,[M,K],1,[Y,T],'Doktor','Yok','Yok','Dizide',1,'aleyna koçari','Gerçek annesini bulmak için uzaktan geldi.','Yunanistan’da büyüyen doktor. Asıl adı Aleyna Koçari; Adil ile Esme’nin kızı.',{ten:0,sac:'#8a5a33',tip:'kahkul',uzun:1,giysi:'#d08a2e',kes:'doktor'}),
-k('zarife','Zarife Furtuna',D,[F],2,[T],'Aileden','Yok','Var','Dizide',1,'','Ailesi için dünyayı yakar; köyün sır küpüdür.','Oruç ile İso’nun annesi, Şirin’in gelini.',{ten:0,sac:'#2b1712',tip:'topuz',giysi:'#4a1f3d',kes:'bluz',kupe:1}),
-k('serif','Şerif Furtuna',E,[F],2,[T],'Aileden','Yok','Yok','Dizide',1,'','Hayatı satranç gibi oynar, hep kazanmak ister.','Dizinin büyük kötüsü. Şirin’in oğlu, Esme’nin eski eşi.',{ten:1,sac:'#1c1918',tip:'geri',sakal:'biyik',giysi:'#1b1f27',kes:'takim',kravat:'#7c1420',sert:1}),
-k('hicran','Hicran Cezbeli',D,[F],2,[T],'Hemşire','Var','Yok','Dizide',1,'','Yalnızlıktan nefret eder ama çok yalnızdır.','Furtuna sağlık ocağının hemşiresi, Zarife’nin sırdaşı.',{ten:0,sac:'#6b2f1c',tip:'topuz',giysi:'#8fc4c8',kes:'hemsire'}),
-k('iso','İso Furtuna',E,[F],1,[T],'Aileden','Var','Yok','Dizide',1,'ismail','Huyu amcasına benzer, ama iyi taraflarını almış.','Asıl adı İsmail. Oruç’un kardeşi, Fadime’nin eşi.',{ten:1,sac:'#4a2f1c',tip:'kivir',giysi:'#7a2c26',kes:'kazak',gul:1}),
-k('dursun','Amirum Dayı',E,[K],3,[T],'Aileden','Yok','Var','Dizide',1,'dursun koçari','Koçari köyünde sözü geçen, lakabıyla bilinen büyük.','Dursun Koçari. Eyüphan’ın babası.',{ten:1,sac:'#d9d6cf',tip:'kisa',sakal:'ak',giysi:'#4d4636',kes:'yelek',sapka:'kasket',yas:1}),
-k('sirin','Şirin Furtuna',D,[F],3,[T],'Lider','Yok','Var','Dizide',1,'','Konağı o yönetir, düşmanları bile onu sever.','Şerif’in annesi, Oruç ile İso’nun ninesi.',{ten:0,sac:'#c9c5be',tip:'ayrik',ort:'#f0e9da',des:'#a81e2b',giysi:'#312a3c',kes:'bluz',yas:1,gul:1}),
-k('sevcan','Sevcan Er',D,[F],1,[T],'Aileden','Yok','Yok','Dizide',1,'','Yıllardır aynı doktorun peşinde.','Esme’nin kız kardeşi, Oruç’un eski nişanlısı.',{ten:0,sac:'#b77a3e',tip:'ayrik',uzun:1,giysi:'#c2476a',kes:'bluz',kupe:1,gul:1}),
-k('fadime','Fadime Koçari',D,[K,F],1,[T],'Aileden','Var','Yok','Dizide',1,'furtuna','Neşeli, gözü kara bir kız kardeş; düşman eve gelin gitti.','Adil’in kız kardeşi, İso’nun eşi.',{ten:0,sac:'#3b2015',tip:'kahkul',uzun:1,giysi:'#1f6b52',kes:'yelek',gul:1}),
-k('eyuphan','Eyüphan Koçari',E,[K],1,[T],'Aileden','Yok','Yok','Dizide',1,'','Sevdiği kız düşman aileye gelin oldu.','Amirum Dayı’nın oğlu. Fadime’ye âşık.',{ten:1,sac:'#2c2220',tip:'kisa',giysi:'#3d5a40',kes:'mont',sapka:'bere',sakal:'kirli'}),
-k('emine','Emine Konak',D,[F],2,[T],'Sekreter','Var','Var','Dizide',1,'','İkinci bölümde bir oğlu oldu.','Esme’nin kardeşi, Hıdır’ın eşi, muhtarlığın sekreteri.',{ten:0,sac:'#4a2c1d',tip:'ayrik',ort:'#7fa9b8',des:'#f3f8f4',giysi:'#5a6d8a',kes:'bluz'}),
-k('hidir','Hıdır Konak',E,[F],2,[T],'Köylü','Var','Var','Dizide',1,'batum','Lakabı bir Gürcistan şehrinden gelir.','Batum Hıdır. Emine’nin eşi.',{ten:1,sac:'#3c2a1f',tip:'kisa',sakal:'biyik',giysi:'#8a6a3a',kes:'yelek',gul:1}),
-k('temel','Temel Kaptan',E,[K],2,[T],'Kaptan','Yok','Yok','Dizide',1,'','Denizde Koçarilerin en güvendiği adam.','Teknesiyle Koçarilere yardım eden kaptan.',{ten:2,sac:'#8d8780',tip:'kisa',sakal:'dolu',giysi:'#1d3557',kes:'kazak',sapka:'kaptan'}),
-k('cakir','Çakır Uşak',E,[K],1,[T],'Sağ kol','Var','Yolda','Dizide',1,'koçari','Liderinin genç ve enerjik adamı; sekizinci bölümde evlendi.','Çakır Koçari. Adil’in adamı, Akça’nın eşi.',{ten:1,sac:'#6b4526',tip:'dalga',giysi:'#5b3b1f',kes:'yelek',gul:1}),
-k('muhsine','Muhsine Furtuna',D,[F],2,[T],'Köylü','Yok','Yok','Dizide',1,'','Güç kimdeyse onun tarafına geçer.','Furtuna köylüsü, iki köyün arasında kalır.',{ten:0,sac:'#39241a',tip:'ayrik',ort:'#a81e2b',des:'#f4ead8',giysi:'#3c4b3a',kes:'bluz'}),
-k('behcet','Behçet Konak',E,[F],2,[T],'Köylü','Yok','Yok','Dizide',1,'','Kurnazdır, her gerginlikten kendine pay çıkarır.','Furtuna köyünün işini bilen kurnazı.',{ten:1,sac:'#5c5048',tip:'geri',sakal:'biyik',giysi:'#6a5d4d',kes:'mont'}),
-k('cetin','Çetin Furtuna',E,[F],2,[T],'Sağ kol','Yok','Yok','Dizide',1,'çeto','Köyün kurnazının yanından hiç ayrılmaz.','Behçet’in yanında takılan köylü, namıdiğer Çeto.',{ten:1,sac:'#2f2622',tip:'kisa',sakal:'kirli',giysi:'#77807a',kes:'kazak',sapka:'kasket'}),
-k('gokhan','Gökhan Furtuna',E,[F],1,[T],'Sağ kol','Yok','Yok','Öldü',1,'','Başkasına sıkılan kurşun onu buldu.','Şerif’in adamı. 42. bölümde öldü.',{ten:1,sac:'#191615',tip:'dalga',sakal:'dolu',giysi:'#2b2b2f',kes:'mont',sert:1}),
-k('akca','Akça Koçari',D,[K],1,[T],'Köylü','Var','Yolda','Dizide',1,'akça kız','Koçari köyünün gelini; 24. bölümde müjde verdi.','Çakır Uşak’ın eşi.',{ten:0,sac:'#a0692f',tip:'ayrik',ort:'#e7b64c',des:'#a81e2b',giysi:'#8c3a4a',kes:'yelek',gul:1}),
-k('sukriye','Şükriye Er',D,[F],3,[T],'Köylü','Yok','Var','Ayrıldı',1,'','Dedikodu trafiğinin merkezi, kızının suçunu üstlendi.','Esme, Sevcan ve Emine’nin annesi. 13. bölümde ayrıldı.',{ten:0,sac:'#8c8078',tip:'ayrik',ort:'#3d6b57',des:'#f0d9a0',giysi:'#5a3d2c',kes:'bluz',yas:1}),
-k('gezep','Gezep Koçari',E,[K,V],2,[T],'Aileden','Yok','Yok','Ayrıldı',1,'süleyman varoğlu','Delifişek; düşman en çok onun öfkesinden korkar.','Asıl adı Süleyman Varoğlu. Adil’in halasının oğlu, İlve’nin ikizi.',{ten:1,sac:'#241a15',tip:'kivir',sakal:'dolu',giysi:'#6b2a1d',kes:'yelek',sert:1}),
-k('melina','Melina Miryano',D,[M],2,[Y],'Doktor','Yok','Var','Ayrıldı',1,'','İşi her şeyden önce gelir, sevgisini gösteremez.','Eleni’yi büyüten Atinalı doktor.',{ten:0,sac:'#d2a960',tip:'topuz',giysi:'#33506b',kes:'doktor',gozluk:1}),
+k('adil','Adil Koçari',E,[K],2,[T],'Lider','Var','Var','Dizide',1,'','İçinde hâlâ 17 yaşındaki âşık delikanlı saklı.','Koçarilerin asi lideri. Eleni’nin öz babası, Esme’nin eşi.',{ten:1,sac:'#2a1d17',tip:'dalga',sakal:'kisa',giysi:'#34506e',kes:'gomlek'}),
+k('esme','Esme Furtuna',D,[F,K],2,[T],'Muhtar','Var','Var','Dizide',1,'esme çavuş koçari','Lakabı Çavuş; ilk bölümde tetiği çeken oydu.','Furtuna köyünün muhtarı. Eleni’nin öz annesi, Adil’in eşi.',{ten:0,sac:'#1d1513',tip:'ayrik',orgu:1,giysi:'#9cc6e0',kes:'gomlek'}),
+k('oruc','Oruç Furtuna',E,[F],1,[T],'Doktor','Yok','Yok','Dizide',1,'','Hem savaşçı hem şifacı.','Zarife’nin oğlu, İso’nun kardeşi, köyün doktoru.',{ten:1,sac:'#6d4a2d',tip:'kisa',sakal:'kirli',giysi:'#23272e',kes:'mont'}),
+k('eleni','Eleni Miryano',D,[M,K],1,[Y,T],'Doktor','Yok','Yok','Dizide',1,'aleyna koçari','Gerçek annesini bulmak için uzaktan geldi.','Yunanistan’da büyüyen doktor. Asıl adı Aleyna Koçari; Adil ile Esme’nin kızı.',{ten:0,sac:'#6f4a2c',tip:'ayrik',uzun:1,giysi:'#5b3a25',kes:'ceket',ic:'#efe6d6',gul:1}),
+k('zarife','Zarife Furtuna',D,[F],2,[T],'Aileden','Yok','Var','Dizide',1,'','Ailesi için dünyayı yakar; köyün sır küpüdür.','Oruç ile İso’nun annesi, Şirin’in gelini.',{ten:1,sac:'#241814',tip:'geri',uzun:1,giysi:'#c8962f',kes:'bluz',desen:'#2c2118',halka:1}),
+k('serif','Şerif Furtuna',E,[F],2,[T],'Aileden','Yok','Yok','Dizide',1,'','Hayatı satranç gibi oynar, hep kazanmak ister.','Dizinin büyük kötüsü. Şirin’in oğlu, Esme’nin eski eşi.',{ten:1,sac:'#151212',tip:'dalga',sakal:'dolu',giysi:'#1a1c21',kes:'gomlek',sert:1}),
+k('hicran','Hicran Cezbeli',D,[F],2,[T],'Hemşire','Var','Yok','Dizide',1,'','Yalnızlıktan nefret eder ama çok yalnızdır.','Furtuna sağlık ocağının hemşiresi, Zarife’nin sırdaşı.',{ten:0,sac:'#a4482a',tip:'ayrik',uzun:1,giysi:'#ead5cb',kes:'bluz',cicek:'#b8604f'}),
+k('iso','İso Furtuna',E,[F],1,[T],'Aileden','Var','Yok','Dizide',1,'ismail','Huyu amcasına benzer, ama iyi taraflarını almış.','Asıl adı İsmail. Oruç’un kardeşi, Fadime’nin eşi.',{ten:0,sac:'#b98d52',tip:'kivir',giysi:'#8fabc8',kes:'ceket',ic:'#b4473d',gul:1}),
+k('dursun','Amirum Dayı',E,[K],3,[T],'Aileden','Yok','Var','Dizide',1,'dursun koçari','Koçari köyünde sözü geçen, lakabıyla bilinen büyük.','Dursun Koçari. Eyüphan’ın babası.',{ten:1,sac:'#a8a29a',tip:'kisa',sakal:'kisa',giysi:'#23262b',kes:'ceket',ic:'#54392c',sapka:'fotr',renk:'#2a2d33',yas:1}),
+k('sirin','Şirin Furtuna',D,[F],3,[T],'Lider','Yok','Var','Dizide',1,'','Konağı o yönetir, düşmanları bile onu sever.','Şerif’in annesi, Oruç ile İso’nun ninesi.',{ten:0,sac:'#1c1d20',tip:'ayrik',ort:'#1f2024',des:'#4a4c52',giysi:'#46513d',kes:'bluz',yas:1}),
+k('sevcan','Sevcan Er',D,[F],1,[T],'Aileden','Yok','Yok','Dizide',1,'','Yıllardır aynı doktorun peşinde.','Esme’nin kız kardeşi, Oruç’un eski nişanlısı.',{ten:0,sac:'#a67f55',tip:'ayrik',uzun:1,giysi:'#4c83bd',kes:'gomlek'}),
+k('fadime','Fadime Koçari',D,[K,F],1,[T],'Aileden','Var','Yok','Dizide',1,'furtuna','Neşeli, gözü kara bir kız kardeş; düşman eve gelin gitti.','Adil’in kız kardeşi, İso’nun eşi.',{ten:0,sac:'#17110f',tip:'kahkul',kut:1,giysi:'#27426f',kes:'ceket',ic:'#f1f1ec',cizgili:'#27303c'}),
+k('eyuphan','Eyüphan Koçari',E,[K],1,[T],'Aileden','Yok','Yok','Dizide',1,'','Sevdiği kız düşman aileye gelin oldu.','Amirum Dayı’nın oğlu. Fadime’ye âşık.',{ten:1,sac:'#6e3f27',tip:'kisa',sakal:'kirli',giysi:'#74777b',kes:'ceket',ic:'#ebe9e4'}),
+k('emine','Emine Konak',D,[F],2,[T],'Sekreter','Var','Var','Dizide',1,'','İkinci bölümde bir oğlu oldu.','Esme’nin kardeşi, Hıdır’ın eşi, muhtarlığın sekreteri.',{ten:0,sac:'#2a1914',tip:'kivir',kivrik:1,giysi:'#4d3550',kes:'ceket',ic:'#b7a0d0'}),
+k('hidir','Hıdır Konak',E,[F],2,[T],'Köylü','Var','Var','Dizide',1,'batum','Lakabı bir Gürcistan şehrinden gelir.','Batum Hıdır. Emine’nin eşi.',{ten:1,sac:'#5f4d40',tip:'kisa',giysi:'#1e2126',kes:'ceket',ic:'#571f2c'}),
+k('temel','Temel Kaptan',E,[K],2,[T],'Kaptan','Yok','Yok','Dizide',1,'','Denizde Koçarilerin en güvendiği adam.','Teknesiyle Koçarilere yardım eden kaptan.',{ten:2,sac:'#6d5a49',tip:'kisa',sakal:'dolu',giysi:'#3d332a',kes:'mont',sapka:'fotr',renk:'#5a3e28'}),
+k('cakir','Çakır Uşak',E,[K],1,[T],'Sağ kol','Var','Yolda','Dizide',1,'koçari','Liderinin genç ve enerjik adamı; sekizinci bölümde evlendi.','Çakır Koçari. Adil’in adamı, Akça’nın eşi.',{ten:1,sac:'#2a211c',tip:'kisa',sakal:'kirli',giysi:'#5d656e',kes:'ceket',ic:'#b0813c',cizgili:'#3f5f7a'}),
+k('muhsine','Muhsine Furtuna',D,[F],2,[T],'Köylü','Yok','Yok','Dizide',1,'','Güç kimdeyse onun tarafına geçer.','Furtuna köylüsü, iki köyün arasında kalır.',{ten:1,sac:'#3a251a',tip:'geri',ense:1,giysi:'#ece0cb',kes:'ceket',ic:'#a56b3f'}),
+k('behcet','Behçet Konak',E,[F],2,[T],'Köylü','Yok','Yok','Dizide',1,'','Kurnazdır, her gerginlikten kendine pay çıkarır.','Furtuna köyünün işini bilen kurnazı.',{ten:1,sac:'#241d1a',tip:'kisa',sakal:'dolu',giysi:'#24272b',kes:'mont',sapka:'kasket',renk:'#1c1e22'}),
+k('cetin','Çetin Furtuna',E,[F],2,[T],'Sağ kol','Yok','Yok','Dizide',1,'çeto','Köyün kurnazının yanından hiç ayrılmaz.','Behçet’in yanında takılan köylü, namıdiğer Çeto.',{ten:1,sac:'#14100f',tip:'dalga',sakal:'dolu',giysi:'#2d3757',kes:'mont',sert:1}),
+k('gokhan','Gökhan Furtuna',E,[F],1,[T],'Sağ kol','Yok','Yok','Öldü',1,'','Başkasına sıkılan kurşun onu buldu.','Şerif’in adamı. 42. bölümde öldü.',{ten:1,sac:'#17120f',tip:'kivir',sakal:'kisa',giysi:'#4a5650',kes:'ceket',ic:'#17191c',sert:1}),
+k('akca','Akça Koçari',D,[K],1,[T],'Köylü','Var','Yolda','Dizide',1,'akça kız','Koçari köyünün gelini; 24. bölümde müjde verdi.','Çakır Uşak’ın eşi.',{ten:0,sac:'#3f2a1f',tip:'ayrik',uzun:1,giysi:'#4c5870',kes:'yakali',gul:1}),
+k('sukriye','Şükriye Er',D,[F],3,[T],'Köylü','Yok','Var','Ayrıldı',1,'','Dedikodu trafiğinin merkezi, kızının suçunu üstlendi.','Esme, Sevcan ve Emine’nin annesi. 13. bölümde ayrıldı.',{ten:0,sac:'#a39b92',tip:'ayrik',ort:'#bcae9b',des:'#8f8069',giysi:'#c69bb4',kes:'ceket',ic:'#a99bc9',yas:1}),
+k('gezep','Gezep Koçari',E,[K,V],2,[T],'Aileden','Yok','Yok','Ayrıldı',1,'süleyman varoğlu','Delifişek; düşman en çok onun öfkesinden korkar.','Asıl adı Süleyman Varoğlu. Adil’in halasının oğlu, İlve’nin ikizi.',{ten:1,sac:'#4a3424',tip:'geri',sakal:'kisa',giysi:'#6d6246',kes:'ceket',ic:'#3b3429',sert:1}),
+k('melina','Melina Miryano',D,[M],2,[Y],'Doktor','Yok','Var','Ayrıldı',1,'','İşi her şeyden önce gelir, sevgisini gösteremez.','Eleni’yi büyüten Atinalı doktor.',{ten:0,sac:'#1d1614',tip:'ayrik',kut:1,giysi:'#1b1c20',kes:'kazak'}),
 k('niko','Niko','Yapay zekâ',[M],null,['Bilgisayar'],'Asistan','Yok','Yok','Dizide',1,'yapay zeka','Sesi var, bedeni yok.','Eleni’nin geliştirdiği yapay zekâ asistanı.',{robot:1}),
 k('kadir','Kadir Başkomiser',E,[H],2,[B],'Polis','Yok','Yok','Dizide',2,'komiser','Köylere giriş yasağıyla ortaya çıktı.','Bölgenin başkomiseri.',{ten:1,sac:'#2d2723',tip:'kisa',sakal:'biyik',giysi:'#1e2d4a',kes:'takim',kravat:'#0e1626',sapka:'polis'}),
-k('balli','Ballı Yeşilova',D,[F],2,[T],'Köylü','Yok','Yok','Öldü',2,'','Yıllarca ölen annesinin yerine geçti.','Hicran’ın hala kızı, Sultan Ebe’nin kızı. 10. bölümde öldü.',{ten:0,sac:'#4d3324',tip:'kivir',ort:'#c98a3a',des:'#2b1712',giysi:'#6e7f45',kes:'bluz'}),
-k('mikael','Mikael Zanakis',E,[M],1,[Y],'Aileden','Yok','Yok','Ayrıldı',3,'mika','Bir papazın oğlu ve bir çocukluk aşkı.','Eleni’nin Yunanistan’daki çocukluk aşkı.',{ten:1,sac:'#7a5230',tip:'dalga',giysi:'#7fa3bd',kes:'gomlek'}),
-k('ilve','İlve Varoğlu',D,[V,K],2,[T,I],'Aileden','Yok','Var','Dizide',7,'','DNA testini değiştirmek zorunda kaldı.','Gezep’in ikizi, Atakan’ın annesi.',{ten:0,sac:'#2f1d16',tip:'ayrik',uzun:1,giysi:'#56734f',kes:'mont'}),
-k('atakan','Atakan',E,[V,K],0,[I],'Aileden','Yok','Yok','Dizide',7,'varoğlu','Kaçırıldı, kurtarıldı, annesine kavuştu.','İlve’nin oğlu, Emriye ile Orhan’ın torunu.',{ten:0,sac:'#4a3120',tip:'kahkul',giysi:'#d9a32c',kes:'kazak',cocuk:1,gul:1}),
-k('feride','Feride Cengiz',D,[H],1,[B],'Avukat','Yok','Yok','Dizide',11,'savcı cingöz','Cübbesini Şerif yüzünden kaybetti, davayı bırakmadı.','Namıdiğer Cingöz. Eski savcı, Esme’nin boşanma avukatı.',{ten:0,sac:'#1f1613',tip:'kahkul',uzun:1,giysi:'#2b2838',kes:'takim',gozluk:1}),
-k('timur','Timur Volkov',E,[W],2,[R],'İş insanı','Var','Var','Dizide',28,'','Yatırımcı kılığında gelir, perde arkasını yönetir.','Adil’in Rusya bağlantısı, Cengiz’in babası.',{ten:0,sac:'#8f8a84',tip:'geri',sakal:'dolu',giysi:'#3a3f47',kes:'takim',kravat:'#b48a35',sert:1}),
-k('cengiz','Cengiz Volkov',E,[W],1,[R],'Avukat','Yok','Yok','Dizide',32,'','Silahı kurşun değil, hukukun açıkları.','Timur’un Londra’da okumuş avukat oğlu.',{ten:0,sac:'#a07a4a',tip:'dalga',giysi:'#29405e',kes:'takim',kravat:'#8fb7c9'}),
-k('emriye','Emriye Varoğlu',D,[V,K],3,[T],'Aileden','Var','Var','Dizide',32,'emriye hala','Yayladan öfkesiyle indi, bir evliliği affetmiyor.','Adil’in halası ve süt annesi, Orhan’ın eşi.',{ten:0,sac:'#6d655f',tip:'ayrik',ort:'#1d1416',des:'#a81e2b',giysi:'#5e1620',kes:'yelek',yas:1,sert:1}),
-k('huriye','Huriye Varoğlu',D,[V],1,[T],'Aileden','Yok','Yok','Dizide',32,'','Sevimli görünür, hesabı kuvvetlidir.','Emriye ile köye geldi, gözü Adil’de.',{ten:0,sac:'#91522b',tip:'ayrik',uzun:1,giysi:'#3f7f8c',kes:'yelek',gul:1}),
-k('orhan','Köstebek Orhan',E,[V,F],3,[T],'Mahkûm','Var','Var','Dizide',32,'varoğlu','Başkasının cinayetini üstlenip içeri girdi.','Orhan Varoğlu. Emriye’nin eşi, Gezep ile İlve’nin babası.',{ten:1,sac:'#a9a39b',tip:'geri',sakal:'kirli',giysi:'#6f757a',kes:'gomlek',yas:1})
+k('balli','Ballı Yeşilova',D,[F],2,[T],'Köylü','Yok','Yok','Öldü',2,'','Yıllarca ölen annesinin yerine geçti.','Hicran’ın hala kızı, Sultan Ebe’nin kızı. 10. bölümde öldü.',{ten:1,sac:'#201613',tip:'kivir',kivrik:1,giysi:'#37334f',kes:'bluz',cicek:'#b86a52'}),
+k('mikael','Mikael Zanakis',E,[M],1,[Y],'Aileden','Yok','Yok','Ayrıldı',3,'mika','Bir papazın oğlu ve bir çocukluk aşkı.','Eleni’nin Yunanistan’daki çocukluk aşkı.',{ten:1,sac:'#2c211b',tip:'kisa',sakal:'kirli',giysi:'#93803a',kes:'ceket',ic:'#2c4272',sapka:'fotr',renk:'#2f4d42'}),
+k('ilve','İlve Varoğlu',D,[V,K],2,[T,I],'Aileden','Yok','Var','Dizide',7,'','DNA testini değiştirmek zorunda kaldı.','Gezep’in ikizi, Atakan’ın annesi.',{ten:0,sac:'#3a2319',tip:'ayrik',uzun:1,giysi:'#9e6036',kes:'ceket',ic:'#f2eee5'}),
+k('atakan','Atakan',E,[V,K],0,[I],'Aileden','Yok','Yok','Dizide',7,'varoğlu','Kaçırıldı, kurtarıldı, annesine kavuştu.','İlve’nin oğlu, Emriye ile Orhan’ın torunu.',{ten:0,sac:'#3b281c',tip:'kisa',giysi:'#33392f',kes:'ceket',ic:'#c2ab6c',cizgili:'#5c5230',cocuk:1,gul:1}),
+k('feride','Feride Cengiz',D,[H],1,[B],'Avukat','Yok','Yok','Dizide',11,'savcı cingöz','Cübbesini Şerif yüzünden kaybetti, davayı bırakmadı.','Namıdiğer Cingöz. Eski savcı, Esme’nin boşanma avukatı.',{ten:0,sac:'#3d2921',tip:'topuz',giysi:'#1d1d21',kes:'ceket',ic:'#3a3840'}),
+k('timur','Timur Volkov',E,[W],2,[R],'İş insanı','Var','Var','Dizide',28,'','Yatırımcı kılığında gelir, perde arkasını yönetir.','Adil’in Rusya bağlantısı, Cengiz’in babası.',{ten:1,sac:'#5b5856',tip:'geri',sakal:'kisa',giysi:'#263462',kes:'takim',kravat:'#1b2547',sert:1}),
+k('cengiz','Cengiz Volkov',E,[W],1,[R],'Avukat','Yok','Yok','Dizide',32,'','Silahı kurşun değil, hukukun açıkları.','Timur’un Londra’da okumuş avukat oğlu.',{ten:1,sac:'#17110f',tip:'geri',giysi:'#1a1c20',kes:'ceket',ic:'#2b2d33'}),
+k('emriye','Emriye Varoğlu',D,[V,K],3,[T],'Aileden','Var','Var','Dizide',32,'emriye hala','Yayladan öfkesiyle indi, bir evliliği affetmiyor.','Adil’in halası ve süt annesi, Orhan’ın eşi.',{ten:1,sac:'#8a8178',tip:'ayrik',ort:'#f5f2ec',des:'#d9cfbf',giysi:'#4f2d63',kes:'bluz',kolye:1,yas:1,sert:1}),
+k('huriye','Huriye Varoğlu',D,[V],1,[T],'Aileden','Yok','Yok','Dizide',32,'','Sevimli görünür, hesabı kuvvetlidir.','Emriye ile köye geldi, gözü Adil’de.',{ten:0,sac:'#4a2f20',tip:'ayrik',ort:'#dccfc2',des:'#b4605c',giysi:'#8c9857',kes:'bluz',gul:1}),
+k('orhan','Köstebek Orhan',E,[V,F],3,[T],'Mahkûm','Var','Var','Dizide',32,'varoğlu','Başkasının cinayetini üstlenip içeri girdi.','Orhan Varoğlu. Emriye’nin eşi, Gezep ile İlve’nin babası.',{ten:1,sac:'#8d8880',tip:'kisa',sakal:'kisa',giysi:'#1d1d20',kes:'mont',atki:'#b3232f',yas:1})
 ];
 const KUSAK=['Çocuk','Genç','Orta','Büyük'];
 const SUTUN=[
@@ -297,7 +353,7 @@ const SAC={
 const kivir=r=>[[27,30],[31,20],[40,13],[51,11],[62,14],[70,21],[74,31]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
 function kiyafet(p,ten){
  const g=p.giysi,ust=`<path d="M6 116C8 94 26 85 50 85 74 85 92 94 94 116Z" fill="${p.kes=='doktor'?'#f5f8f7':g}"/><path d="M62 86C82 89 92 97 94 116H70Z" fill="#000" opacity=".13"/>`;
- return ust+({
+ return ust+(p.desen?`<path d="M16 94 22 116M27 88 34 116M73 88 66 116M84 94 78 116M50 100V116" stroke="${p.desen}" stroke-width="5"/>`:'')+(p.cicek?[[18,102],[28,95],[31,110],[72,95],[82,103],[69,110],[50,108]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${p.cicek}"/><circle cx="${x}" cy="${y}" r="1.1" fill="#f3d9a0"/>`).join(''):'')+({
  doktor:`<path d="M38 86 50 104 62 86Z" fill="${g}"/><path d="M38 86 32 95 50 116 68 95 62 86 50 106Z" fill="#dbe5e3"/><path d="M34 89C30 106 40 112 43 104M66 89C70 100 66 106 66 109" fill="none" stroke="#2c3b40" stroke-width="2.4"/><circle cx="66" cy="110" r="3.6" fill="#8aa0a5"/>`,
  hemsire:`<path d="M39 85 50 102 61 85Z" fill="${ten[0]}"/><path d="M39 85 50 102 61 85 65 87 50 109 35 87Z" fill="#fff"/><path d="M69 100h12M75 94v12" stroke="#bd342c" stroke-width="4"/>`,
  takim:`<path d="M38 85 50 116 62 85Z" fill="#f4f4ef"/>${p.kravat?`<path d="M47 90h6l3 26H44Z" fill="${p.kravat}"/>`:''}<path d="M38 85 29 95 50 116ZM62 85 71 95 50 116Z" fill="${g}"/><path d="M62 85 71 95 50 116Z" fill="#000" opacity=".25"/>`,
@@ -305,25 +361,33 @@ function kiyafet(p,ten){
  mont:`<path d="M36 84C38 94 45 98 50 98 55 98 62 94 64 84L70 90 53 104V116H47V104L30 90Z" fill="#000" opacity=".28"/><path d="M50 102V116" stroke="#cfd6d2" stroke-width="1.6"/>`,
  kazak:`<path d="M37 78C40 84 60 84 63 78L65 90C58 95 42 95 35 90Z" fill="${g}"/><path d="M37 78C40 84 60 84 63 78L65 90C58 95 42 95 35 90Z" fill="#fff" opacity=".16"/><path d="M12 106C36 100 64 100 88 106" stroke="#ffffff50" stroke-width="3" fill="none"/>`,
  gomlek:`<path d="M39 85 50 100 61 85Z" fill="${ten[1]}"/><path d="M39 84 32 92 45 101 50 96 55 101 68 92 61 84 50 96Z" fill="#fff" opacity=".4"/><path d="M50 100V116" stroke="#00000035" stroke-width="1.6"/>`,
+ ceket:`<path d="M37 84 28 116H72L63 84C58 92 42 92 37 84Z" fill="${p.ic}"/>${p.cizgili?`<path d="M34 95H66M32 102H68M30 109H70" stroke="${p.cizgili}" stroke-width="2.6"/>`:''}<path d="M37 84C40 92 60 92 63 84" stroke="#00000030" stroke-width="2.4" fill="none"/><path d="M38 83 26 91 32 116H37L39 98ZM62 83 74 91 68 116H63L61 98Z" fill="${g}"/><path d="M38 83 26 91 32 116H37L39 98ZM62 83 74 91 68 116H63L61 98Z" fill="#000" opacity=".22"/>`,
+ yakali:`<path d="M39 85 50 97 61 85Z" fill="${ten[1]}"/><path d="M38 83 31 93 45 101 50 95 55 101 69 93 62 83 50 95Z" fill="#fbfbf8"/><path d="M12 108C36 102 64 102 88 108" stroke="#ffffff30" stroke-width="2.4" fill="none"/>`,
  bluz:`<path d="M37 85C40 98 60 98 63 85Z" fill="${ten[0]}"/><path d="M37 85C40 98 60 98 63 85" stroke="#ffffff70" stroke-width="2.4" fill="none"/>`}[p.kes]||'');
 }
 function ciz(c){
  const p=c.p,[z,z2]=ZEMIN[c.taraf[0]],bas=`<svg viewBox="0 0 100 104" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${c.ad}"><path fill="${z}" d="M-60-20h220v160H-60z"/><path fill="${z2}" d="M-60 74C-20 50 20 60 50 72 90 54 130 56 160 70V140H-60Z"/>`;
- if(p.robot)return bas+`<path d="M22 24h56a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9H22a9 9 0 0 1-9-9V33a9 9 0 0 1 9-9Z" fill="#e8f1f4"/><path d="M80 25c4 1 7 4 7 8v38a9 9 0 0 1-9 9H62Z" fill="#c3d5dc"/><path d="M24 33h52v36H24z" fill="#0c2836"/><path d="M29 51h6l4-10 6 20 6-26 6 24 4-8h10" fill="none" stroke="#6fe0d0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 80h16l4 14H38z" fill="#a9bfc8"/><path d="M28 94h44v5H28z" fill="#e8f1f4"/></svg>`;
+ if(p.robot)return bas+`<path d="M34 84h32l6 20H28z" fill="#1b1e24"/><path d="M33 6h34a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8H33a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8Z" fill="#14171d"/><path d="M34 10h32a5 5 0 0 1 5 5v64a5 5 0 0 1-5 5H34a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z" fill="#0e1a4a"/><path d="M71 40V79a5 5 0 0 1-5 5H40Z" fill="#000" opacity=".22"/><circle cx="50" cy="45" r="19" fill="#e23bd0" opacity=".28"/><circle cx="50" cy="45" r="14" fill="#e23bd0"/><path d="M43 45v0M47 40v10M51 37v16M55 41v8M59 45v0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M44 14h12" stroke="#000" stroke-width="3.4" stroke-linecap="round"/><path d="M20 58h6v18h-6zM74 58h6v18h-6z" fill="#2b2f37"/></svg>`;
  const ten=TEN[p.ten],s=p.sac,kad=c.cins==D,kas=kad?1.9:3.1,kasr=p.yas?'#8d867e':(p.tip&&s);
  let o=bas+`<g transform="${p.cocuk?'translate(9 20) scale(.82)':p.tip=='topuz'&&!p.ort?'translate(4 6) scale(.92)':'translate(0 -4)'}">`;
  if(p.uzun)o+=`<path d="M19 44C16 12 34 4 50 4 66 4 84 12 81 44L87 92C76 99 68 96 65 86H35C32 96 24 99 13 92Z" fill="${s}"/><path d="M75 50 87 92C78 98 70 97 66 88Z" fill="#000" opacity=".16"/>`;
+ if(p.kut)o+=`<path d="M19 46C15 12 34 4 50 4 66 4 85 12 81 46L84 76C76 82 69 81 65 74H35C31 81 24 82 16 76Z" fill="${s}"/><path d="M75 48 84 76C77 82 70 81 66 74Z" fill="#000" opacity=".2"/>`;
+ if(p.ense)o+=`<ellipse cx="75" cy="66" rx="12" ry="11" fill="${s}"/><path d="M68 40C80 46 82 58 78 70L64 66Z" fill="${s}"/><path d="M70 60C76 58 82 62 83 68" stroke="#ffffff28" stroke-width="2" fill="none"/>`;
+ if(p.kivrik)o+=`<g fill="${s}">${[[21,34],[17,46],[18,59],[17,72],[22,84],[79,34],[83,46],[82,59],[83,72],[78,84],[31,88],[69,88]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9.5"/>`).join('')}<path d="M22 30H78V84H22Z"/></g>`;
  if(p.tip=='topuz'&&!p.ort)o+=`<circle cx="50" cy="6" r="11" fill="${s}"/><path d="M42 6C46 1 54 1 58 6" stroke="#ffffff30" stroke-width="2" fill="none"/>`;
  if(p.ort)o+=`<path d="M17 50C12 14 33 3 50 3 67 3 88 14 83 50 84 72 74 86 66 94H34C26 86 16 72 17 50Z" fill="${p.ort}"/><path d="M70 12C86 22 86 40 83 52 84 72 74 86 66 94H56C74 80 80 44 70 12Z" fill="#000" opacity=".14"/>`;
  o+=`<path d="M41 66h18v22C54 94 46 94 41 88Z" fill="${ten[1]}"/>`+kiyafet(p,ten);
+ if(p.atki)o+=`<path d="M33 82C40 92 60 92 67 82L70 92C60 101 40 101 30 92Z" fill="${p.atki}"/><path d="M34 93 30 116H41L43 97ZM66 93 70 116H59L57 97Z" fill="${p.atki}"/><path d="M33 100 42 101M32 108 41 109M67 100 58 101M68 108 59 109M40 88 38 96M50 90V98M60 88 62 96" stroke="#1d1416" stroke-width="2.4"/>`;
+ if(p.kolye)o+=`<path d="M36 88C40 108 60 108 64 88" fill="none" stroke="#e2b340" stroke-width="3" stroke-dasharray=".1 5" stroke-linecap="round"/><circle cx="50" cy="105" r="4.2" fill="#e2b340"/><circle cx="50" cy="105" r="1.8" fill="#a81e2b"/>`;
+ if(p.orgu)o+=`<g fill="${s}">${[[73,72,7.5],[76,81,7.2],[77,90,6.8],[76,99,6.2],[74,107,5.4]].map(([x,y,b])=>`<ellipse cx="${x}" cy="${y}" rx="${b}" ry="6"/>`).join('')}<path d="M70 40C82 48 82 62 78 72L68 68Z"/></g><path d="M68 76 80 80M70 85 82 88M71 94 82 97" stroke="#ffffff26" stroke-width="1.8"/>`;
  if(!p.ort)o+=`<circle cx="26" cy="47" r="5.5" fill="${ten[0]}"/><circle cx="74" cy="47" r="5.5" fill="${ten[1]}"/>`;
  o+=`<path d="M27 43C27 22 38 14 50 14 62 14 73 22 73 43 73 62 61 77 50 77 39 77 27 62 27 43Z" fill="${ten[0]}"/><path d="M61 17C69 22 73 31 73 43 73 62 61 77 50 77 62 66 67 42 61 17Z" fill="${ten[1]}" opacity=".6"/>`;
- if(p.sakal=='dolu'||p.sakal=='ak'||p.sakal=='kirli')o+=`<path d="M27.500 46C28 ${p.sakal=='ak'?'78 40 90 50 90 60 90 72 78':'68 39 80 50 80 61 80 72 68'} 72.500 46 70 56 65 59 58 58 54 56 46 56 42 58 35 59 30 56 27.500 46Z" fill="${p.sakal=='ak'?'#ece9e2':s}" opacity="${p.sakal=='kirli'?.34:1}"/>`;
+ if(['dolu','ak','kirli','kisa'].includes(p.sakal))o+=`<path d="M27.500 46C28 ${p.sakal=='ak'?'78 40 90 50 90 60 90 72 78':'68 39 80 50 80 61 80 72 68'} 72.500 46 70 56 65 59 58 58 54 56 46 56 42 58 35 59 30 56 27.500 46Z" fill="${p.sakal=='ak'?'#ece9e2':s}" opacity="${{kirli:.34,kisa:.72}[p.sakal]||1}"/>`;
  // yüz
  o+=[40,60].map((x,i)=>`<ellipse cx="${x}" cy="45" rx="4.700" ry="${kad?3.4:2.9}" fill="#fff"/><circle cx="${x+.4}" cy="45.300" r="2.500" fill="#2b1c14"/><circle cx="${x+1.2}" cy="44.300" r=".8" fill="#fff"/><path d="M${x-5.2} 43.800Q${x} ${kad?39.6:40.6} ${x+5.2} 43.800" stroke="#2b1c14" stroke-width="${kad?1.7:1.2}" fill="none" stroke-linecap="round"/><path d="${i==(p.sert?0:9)?`M${x-6} 35.500 L${x+6} 39`:p.sert?`M${x-6} 39 L${x+6} 35.500`:`M${x-6} 38Q${x} 34.200 ${x+6} 37.500`}" stroke="${kasr}" stroke-width="${kas}" fill="none" stroke-linecap="round"/>`).join('');
  o+=`<path d="M50.500 45C50 50 47 53 48 55.500 50 57 52.500 57 54 55.500" stroke="${ten[1]}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
  if(p.yas)o+=`<path d="M33 52q3 2 6 1M61 53q3 1 6-1M37 57q-2 4-1 8M63 57q2 4 1 8M42 28q8-2 16 0" stroke="${ten[1]}" stroke-width="1.400" fill="none" stroke-linecap="round"/>`;
- if(p.sakal=='biyik'||p.sakal=='ak'||p.sakal=='dolu')o+=`<path d="M38 62.500C42 56.500 48 57 50 59.500 52 57 58 56.500 62 62.500 56 63.500 44 63.500 38 62.500Z" fill="${p.sakal=='ak'?'#fbf9f4':s}"/>`;
+ if(['biyik','ak','dolu','kisa'].includes(p.sakal))o+=`<path d="M38 62.500C42 56.500 48 57 50 59.500 52 57 58 56.500 62 62.500 56 63.500 44 63.500 38 62.500Z" fill="${p.sakal=='ak'?'#fbf9f4':s}"/>`;
  o+=`<path d="${p.gul?'M43 64.500Q50 71 57 64.500':p.sert?'M44 67.500Q50 65 56 67.500':'M44 66Q50 68.500 56 66'}" stroke="${kad?'#a8343f':'#8a4a3a'}" stroke-width="${kad?2.8:2.1}" fill="none" stroke-linecap="round"/>`;
  if(kad&&p.gul)o+=`<circle cx="35" cy="56" r="4" fill="#d8604f" opacity=".28"/><circle cx="65" cy="56" r="4" fill="#d8604f" opacity=".28"/>`;
  // saç, örtü, şapka
@@ -331,12 +395,14 @@ function ciz(c){
   o+=`<path d="M26 40C28 22 39 16 50 16 61 16 72 22 74 40 70 28 62 23 50 21 38 23 30 28 26 40Z" fill="${s}"/><path d="M23 48C20 20 36 11 50 11 64 11 80 20 77 48 74 29 63 21 50 19 37 21 26 29 23 48Z" fill="${p.ort}"/><path d="M22 34C28 14 40 9 50 9 60 9 72 14 78 34" stroke="${p.des}" stroke-width="2.600" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/><path d="M34 84C42 90 58 90 66 84L58 94 66 106 50 97 34 106 42 94Z" fill="${p.ort}"/><path d="M36 87C44 92 56 92 64 87" stroke="${p.des}" stroke-width="1.800" fill="none"/>`;
  }else if(p.sapka){
   o+=`<path d="M25 44C24 36 26 30 29 28H71C74 30 76 36 75 44 73 38 72 34 70 32H30C28 34 27 38 25 44Z" fill="${s}"/>`+({
-  kasket:`<path d="M20 31C18 12 38 5 54 6 74 7 83 18 80 31 62 25 38 25 20 31Z" fill="#5b5548"/><path d="M58 6C76 8 83 18 80 31 74 28 68 27 62 27Z" fill="#00000030"/><path d="M20 31C38 24 62 24 80 31 72 38 30 38 20 31Z" fill="#3d382f"/>`,
+  kasket:`<path d="M20 31C18 12 38 5 54 6 74 7 83 18 80 31 62 25 38 25 20 31Z" fill="${p.renk||'#5b5548'}"/><path d="M58 6C76 8 83 18 80 31 74 28 68 27 62 27Z" fill="#00000030"/><path d="M20 31C38 24 62 24 80 31 72 38 30 38 20 31Z" fill="${p.renk||'#3d382f'}"/><path d="M20 31C38 24 62 24 80 31 72 38 30 38 20 31Z" fill="#000" opacity=".3"/>`,
+  fotr:`<path d="M27 28C26 8 34 0 42 1 47 2 53 2 58 1 66 0 74 8 73 28Z" fill="${p.renk}"/><path d="M58 1C66 0 74 8 73 28H63C66 18 64 8 58 1Z" fill="#000" opacity=".2"/><path d="M26.500 20C40 24 60 24 73.500 20L74 29H26Z" fill="#14110f" opacity=".75"/><path d="M8 29C24 22 76 22 92 29 88 37 70 34 50 34 30 34 12 37 8 29Z" fill="${p.renk}"/><path d="M8 29C12 37 30 34 50 34 70 34 88 37 92 29 76 32 24 32 8 29Z" fill="#000" opacity=".25"/>`,
   bere:`<path d="M24 32C22 10 38 2 50 2 62 2 78 10 76 32Z" fill="#20443a"/><path d="M23 25C38 20 62 20 77 25L77 34C62 29 38 29 23 34Z" fill="#2f6553"/><path d="M33 24v7M42 22.500v7M50 22v7M58 22.500v7M67 24v7" stroke="#20443a" stroke-width="1.600"/>`,
   kaptan:`<path d="M18 18C24 3 76 3 82 18 80 24 74 26 72 26H28C26 26 20 24 18 18Z" fill="#fbfbf6"/><path d="M27 23H73V31H27Z" fill="#14243c"/><path d="M27 31C40 28 60 28 73 31 68 38 32 38 27 31Z" fill="#0c1626"/><circle cx="50" cy="22" r="4.500" fill="#e2b340"/>`,
   polis:`<path d="M17 17C24 2 76 2 83 17 80 24 74 25 72 25H28C26 25 20 24 17 17Z" fill="#1e2d4a"/><path d="M27 22H73V31H27Z" fill="#0f1a30"/><path d="M27 31C40 28 60 28 73 31 68 38 32 38 27 31Z" fill="#0a101d"/><path d="M50 11l2 4.400 4.800.5-3.600 3.200 1 4.700-4.200-2.400-4.200 2.400 1-4.700-3.600-3.200 4.800-.5z" fill="#e2b340"/>`})[p.sapka];
  }else o+=p.tip=='kivir'?`<g fill="${s}">${kivir(9)}<path d="M25 40C24 8 76 8 75 40 70 28 60 25 50 25 40 25 30 28 25 40Z"/></g>`:`<path d="${SAC[p.tip]}" fill="${s}"/><path d="M34 16C40 11 50 10 56 12" stroke="#ffffff38" stroke-width="3" fill="none" stroke-linecap="round"/>`;
  if(p.gozluk)o+=`<g fill="#ffffff20" stroke="#1d2530" stroke-width="1.900"><rect x="32" y="39.500" width="15" height="12" rx="4.500"/><rect x="53" y="39.500" width="15" height="12" rx="4.500"/><path d="M47 44q3-2 6 0" fill="none"/></g>`;
+ if(p.halka)o+=`<g fill="none" stroke="#e2b340" stroke-width="2.2"><circle cx="25" cy="59" r="6"/><circle cx="75" cy="59" r="6"/></g>`;
  if(p.kupe)o+=`<circle cx="26" cy="55" r="2.600" fill="#e2b340"/><circle cx="74" cy="55" r="2.600" fill="#e2b340"/>`;
  return o+'</g></svg>';
 }
@@ -400,18 +466,19 @@ function tahminEt(c){
  tur.tahmin.push(c.id);satir(c);$('ad').value='';kapat();
  const n=tur.tahmin.length;
  if(c.id==tur.gizli){
-  const p=PUAN[n-1];tur.bitti=true;D0.skor+=p;D0.rekor=Math.max(D0.rekor,D0.skor);D0.bulunan.push(c.id);
+  const p=PUAN[n-1];tur.bitti=true;D0.skor+=p;D0.rekor=Math.max(D0.rekor,D0.skor);D0.bulunan.push(c.id);window.Yaris?.oyunBitti(p);
   $('mesaj').textContent='Doğru! '+p+' puan.';goster();sakla();setTimeout(()=>bitis(true,p),1000);
  }else if(n>=HAK){
-  tur.bitti=true;D0.skor=0;$('mesaj').textContent='Deniz taştı.';goster();sakla();
+  tur.bitti=true;D0.skor=0;window.Yaris?.oyunBitti(0);$('mesaj').textContent='Deniz taştı.';goster();sakla();
   setTimeout(()=>document.body.classList.add('tasti'),500);setTimeout(()=>bitis(false),1700);
  }else{$('mesaj').textContent=c.ad+' değil. Deniz yükseliyor, '+(HAK-n)+' hakkın kaldı.';goster();sakla()}
 }
 function bitis(iyi,p){
  const c=bul(tur.gizli);
- $('sonic').innerHTML=`<h2 id="sonbaslik">${iyi?'Bildin, deniz duruldu':'Deniz taştı'}</h2>${yuz(c)}<h3>${c.ad}</h3><p>${c.not}</p><p class="puan">${iyi?`${p} puan kazandın. Skorun ${D0.skor}.`:'Skorun sıfırlandı, rekorun '+D0.rekor+'.'}</p><button class="ana" id="yeni">Yeni karakter</button>`;
+ $('sonic').innerHTML=`<h2 id="sonbaslik">${iyi?'Bildin, deniz duruldu':'Deniz taştı'}</h2>${yuz(c)}<h3>${c.ad}</h3><p>${c.not}</p><p class="puan">${iyi?`${p} puan kazandın. Skorun ${D0.skor}.`:'Skorun sıfırlandı, rekorun '+D0.rekor+'.'}</p><button class="ana" id="yeni">Yeni karakter</button>${iyi&&window.Yaris?.acik&&!Yaris.ben?'<button class="ikinci" id="sonkatil">Takma ad al, puanın tabloya girsin</button>':''}`;
  if(!$('son').open)$('son').showModal();
  $('yeni').addEventListener('click',()=>$('son').close());
+ $('sonkatil')?.addEventListener('click',()=>Yaris.adSor());
 }
 $('son').addEventListener('close',()=>{yeniTur();$('oyun').scrollIntoView();if(matchMedia('(hover:hover)').matches)$('ad').focus({preventScroll:true})});
 
@@ -465,6 +532,7 @@ $('tanim').innerHTML=SUTUN.map(s=>`<div><dt>${s[0]}</dt><dd>${s[2]}</dd></div>`)
 
 tur=D0.tur;
 if(tur&&!tur.bitti&&bul(tur.gizli)&&bul(tur.ilk)&&tur.tahmin.every(bul)){kur();$('mesaj').textContent=tur.tahmin.length?'Kaldığın yerden devam ediyorsun.':'Bedava satıra bak ve ilk tahminini yap.'}else yeniTur();
+window.Yaris?.kur();
 }
 </script>
 </body>
