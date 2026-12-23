@@ -39,6 +39,7 @@ a{color:inherit}
 /* üst */
 header,main>section{padding-inline:max(16px,4vw)}
 header{display:flex;justify-content:flex-end;padding-top:12px}
+.cercevede header{justify-content:flex-start} /* itch.io sağ üste kendi düğmelerini koyuyor */
 nav{display:flex;gap:4px}
 nav a{padding:10px 12px;font-weight:600;text-decoration:none;border-radius:8px}
 nav a:hover{background:#ffffff70}
@@ -216,6 +217,7 @@ dialog::backdrop{background:#062a3380}
 <div id="arka" class="sular" aria-hidden="true"></div>
 <div id="on" class="sular" aria-hidden="true"></div>
 
+<script>if(self!==top)document.documentElement.classList.add('cercevede')</script>
 <header><nav aria-label="Sayfa"><a href="#tablo" data-yaris hidden>Sıralama</a><a href="#nasil">Nasıl oynanır</a><a href="#defter">Karakterler</a><button type="button" class="adac" id="adac" data-yaris hidden>Takma ad al</button></nav></header>
 <main>
 <section id="oyun">
